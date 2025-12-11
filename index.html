@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAX - Установка</title>
+    
+    <style>
+        /* --- 1. Глобальные Стили и Плавный Темный Градиент --- */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #e0e0e0; /* Светлый текст для темного фона */
+            
+            /* Плавный, умеренный градиент для темного фона */
+            background: linear-gradient(145deg, 
+                #141E30 0%, /* Темно-синий */
+                #243B55 50%, /* Чуть светлее */
+                #000000 100% /* Черный */
+            );
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite; /* Медленная, умеренная анимация */
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- 2. Центральный Контейнер --- */
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            padding: 30px;
+        }
+
+        .info-text {
+            color: #a0a0a0;
+            font-size: 0.9em;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .title-max {
+            font-size: 3.5em;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        /* --- 3. Градиентная Кнопка (Без рамки) --- */
+        .install-button {
+            background: linear-gradient(45deg, #00bcd4, #0097a7, #4fc3f7); /* Градиент на кнопке */
+            border: none;
+            border-radius: 15px;
+            padding: 18px 50px;
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #0a0a0a; /* Темный текст для контраста с градиентом */
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 188, 212, 0.5); /* Внешнее свечение */
+        }
+
+        .install-button:hover {
+            background: linear-gradient(45deg, #00798c, #006064, #29b6f6);
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 188, 212, 0.8);
+        }
+
+        .install-button:active {
+            transform: scale(0.98);
+            box-shadow: 0 0 10px rgba(0, 188, 212, 0.5);
+        }
+
+        /* --- 4. Стиль для Открытой Картинки --- */
+        #resultImage {
+            display: none; /* Скрыта по умолчанию */
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Чтобы картинка вписалась, а не обрезалась */
+            background-color: rgba(0, 0, 0, 0.9); /* Черный фон для затемнения */
+            z-index: 1000;
+            cursor: pointer; /* Позволяет закрыть кликом по картинке */
+        }
+
+        /* --- 5. Футер --- */
+        footer {
+            position: absolute;
+            bottom: 15px;
+            color: #555555;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <div class="title-max">
+            MAX
+        </div>
+
+        <div class="info-text">
+            Безопасное общение с троянскими пиявками-паразитами
+        </div>
+
+        <button id="installBtn" class="install-button">
+            Установить
+        </button>
+        
+    </div>
+
+    <!-- Картинка, которая будет открываться -->
+    <img id="resultImage" src="photo_2025-12-11_11-31-13.jpg" alt="Результат установки">
+
+    <!-- Аудио элемент для непрерывного проигрывания -->
+    <audio id="loopSound" src="stony.mp3" loop preload="auto"></audio>
+
+    <script>
+        const installButton = document.getElementById('installBtn');
+        const sound = document.getElementById('loopSound');
+        const resultImage = document.getElementById('resultImage');
+
+        installButton.addEventListener('click', function() {
+            
+            // 1. Начинаем беспрерывное проигрывание звука
+            sound.play()
+                .then(() => {
+                    console.log("Звук запущен в цикле.");
+                })
+                .catch(error => {
+                    console.error("Ошибка воспроизведения звука (возможно, блокировка браузером):", error);
+                    // Если звук не стартовал, принудительно пытаемся открыть картинку, чтобы дать понять, что клик был.
+                });
+            
+            // 2. Показываем картинку
+            resultImage.style.display = 'block';
+            
+            // 3. Изменяем вид кнопки после нажатия
+            installButton.textContent = 'Система Активирована';
+            installButton.disabled = true;
+        });
+        
+      
+
+    </script>
+
+    <footer>
+        Создано для Ивана Троянова. Проект 'Черви'.
+    </footer>
+
+</body>
+</html>
